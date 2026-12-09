@@ -4,7 +4,14 @@ import { toNodeHandler } from "@modelcontextprotocol/node";
 
 import { createServer } from "../server.js";
 
-const app = createMcpExpressApp();
+const app = createMcpExpressApp({
+    host: "0.0.0.0",
+    allowedHosts: [
+        "mcptest-uhce.onrender.com",
+        "localhost",
+        "127.0.0.1"
+    ]
+});
 
 const handler = createMcpHandler(createServer);
 
